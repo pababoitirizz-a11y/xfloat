@@ -367,7 +367,7 @@ class TransportBtn(c: Context, private val kind: Int) : View(c) {
 
 class MusicView(c: Context, private val color: Int, tf: Typeface) : LinearLayout(c) {
     private val art = ImageView(c).apply { scaleType = ImageView.ScaleType.CENTER_CROP; clipToOutline = true
-        background = GradientDrawable().apply { setColor(withAlpha(color, 15)); cornerRadius = c.dpf(14f) }
+        background = GradientDrawable().apply { setColor(withAlpha(this@MusicView.color, 15)); cornerRadius = c.dpf(14f) }
         outlineProvider = object : ViewOutlineProvider() { override fun getOutline(v: View, o: Outline) { o.setRoundRect(0, 0, v.width, v.height, c.dpf(14f)) } } }
     private val title = Ui.text(c, "", 16f, color, true).apply { typeface = tf; maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END }
     private val artist = Ui.text(c, "", 13f, withAlpha(color, 70)).apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END }
